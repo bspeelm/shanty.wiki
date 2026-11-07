@@ -1,8 +1,12 @@
 # Keys
 
-shanty has three screens: a list of artists, the albums by one artist, and the
-tracks on one album. You move down into them and back out again. The same keys
-work on all three.
+shanty's main path is three screens deep: a list of artists, the albums by one
+artist, and the tracks on one album. You move down into them and back out
+again.
+
+Beside that path are the queue, your playlists, one playlist, what you have
+starred, search results, this page and the log of what shanty has said. The
+keys below work on all of them, because every one of them is a list.
 
 ## Moving through a list
 
@@ -20,6 +24,7 @@ work on all three.
 | `a` | Add the selected track to the end of the queue |
 | `A` | Play the selected track after the one playing |
 | `e` | Add to the playlist you are looking at, or leave the one you are adding to |
+| `S` | Shuffle the artist, album or playlist the cursor names |
 | `*` | Star the selected artist, album or track, or unstar it |
 
 Pressing back on the artist list does nothing, because there is nothing above
@@ -136,8 +141,6 @@ If nothing matches, the screen says so rather than going blank.
 | `gp` | Playlists |
 | `gs` | Starred |
 
-The playlists screen is not built yet. Pressing its key says so.
-
 ## Cover art
 
 Opening an album shows its cover above the track list, if your terminal can
@@ -187,15 +190,6 @@ mode lasts until you press `e`, however far you browse.
 
 **From a playlist you are looking at, `e` starts.** `gp` and `enter` open one,
 and `e` begins adding to that one without naming it — looking at a playlist is
-knowing which one you mean. `:playlist edit` is for one you are not looking at.
-
-**`r` works there too.** A playlist on screen is a list of what is in it, so
-`r` takes the track under the cursor out without entering edit mode first. If
-the playlist changed since the screen was drawn, the removal is refused rather
-than taking whatever is in that position now.
-
-**From a playlist you are looking at, `e` starts.** `gp` and `enter` open one,
-and `e` begins adding to that one without naming it — looking at a playlist is
 knowing which one you mean. `:playlist edit` is for a playlist you are not
 looking at.
 
@@ -207,6 +201,11 @@ than taking whatever is in that position now.
 While you are editing, `a` and `r` are about the playlist. Everywhere else `a`
 adds to the queue and `A` plays next, as they always do. The last row names the
 playlist you are adding to for as long as you are adding to it.
+
+**`:playlist rename` renames the playlist on screen.** Open one with `gp` and
+`enter`, then `:playlist rename Evening Watch` gives it that name. What you
+type is the new name rather than the old one, so this is the one way to tell
+two playlists sharing a name apart. Run it anywhere else and shanty says so.
 
 `:playlist delete Evening` asks first, naming the playlist and how many tracks
 it holds. Anything but `y` answers no.
@@ -320,7 +319,7 @@ what the screen shows, then the server, then the program itself.
 | Command | What it does |
 |---|---|
 | `:search <words>` | find artists, albums and tracks on the server |
-| `:playlist <verb name>` | list them, or create, delete, edit or shuffle one |
+| `:playlist <verb name>` | list them, or create, delete, edit, rename or shuffle one |
 | `:shuffle` | play everything on the server in a random order |
 | `:resume` | carry on from the queue saved on the server |
 | `:art` | show the cover of the album you are looking at, filling the screen |
