@@ -1,12 +1,16 @@
 # Keys
 
-shanty's main path is three screens deep: a list of artists, the albums by one
+shanty opens on the library, which lists your playlists, your artists, every
+album on the server, what you have starred, and the queue, with a count beside
+each. `enter` opens one and `esc` comes back up.
+
+From there the path is three screens deep: a list of artists, the albums by one
 artist, and the tracks on one album. You move down into them and back out
 again.
 
-Beside that path are the queue, your playlists, one playlist, what you have
-starred, search results, this page and the log of what shanty has said. The
-keys below work on all of them, because every one of them is a list.
+The other screens are search results, one playlist, this page and the log of
+what shanty has said. The keys below work on all of them, because every one of
+them is a list.
 
 ## Moving through a list
 
@@ -21,14 +25,18 @@ keys below work on all of them, because every one of them is a list.
 | `enter`, `l` or `→` | Open the selected artist or album, or play the selected track |
 | `esc`, `h`, `←` or `backspace` | Go back to the previous screen |
 | `/` | Filter the list you are looking at |
+| `?` | Show the list of commands and what each one does |
 | `a` | Add the selected track to the end of the queue |
 | `A` | Play the selected track after the one playing |
 | `e` | Add to the playlist you are looking at, or leave the one you are adding to |
 | `S` | Shuffle the artist, album or playlist the cursor names |
+| `K` | While reordering a playlist, move the selected track up one place |
+| `J` | While reordering a playlist, move the selected track down one place |
 | `*` | Star the selected artist, album or track, or unstar it |
 
-Pressing back on the artist list does nothing, because there is nothing above
-it. This prevents you from quitting the player by pressing back once too often.
+Pressing back on the artist list goes up to the library, and pressing it on the
+library does nothing, because there is nothing above that. No number of presses
+of back will close the player.
 
 Each screen remembers which row you had selected. If you open an album and then
 go back, the album you opened is still highlighted.
@@ -136,10 +144,42 @@ If nothing matches, the screen says so rather than going blank.
 
 | Key | What it does |
 |---|---|
+| `gl` | The library |
 | `ga` | Artists |
+| `gb` | Every album on the server |
 | `gq` | The queue, opened on the track playing |
 | `gp` | Playlists |
 | `gs` | Starred |
+| `gv` | The visualiser |
+
+## The library and every album
+
+`gl` goes back to the library from anywhere. The count beside a row is blank
+until shanty has asked the server for that list, so a number appearing a moment
+after the screen is drawn is the answer arriving rather than something
+changing.
+
+**Every album on the server is its own screen**, reached from the library's
+Albums row or with `gb`. Each row carries the album and the artist, because
+unlike one artist's own list there is no artist in the heading. `enter` opens
+one, and `esc` comes back to every album rather than to that artist's albums,
+because that is where you were.
+
+Asked for once and kept. `:reload` on that screen asks again, and `:reload` on
+the library asks for the lists its counts are drawn from.
+
+## The visualiser
+
+`gv` or `:visualizer` fills the screen with a slowly turning pattern: a
+three-armed spiral in a star field, with a ripple running outward through it.
+`esc` puts it away. The row above the keys still says what is playing and how
+far through it is, so the visualiser is somewhere you can leave the screen
+rather than somewhere you have to come back from.
+
+**It does not read the music.** It is drawn from the clock and the size of your
+window. shanty hands every track to mpv, and mpv reports no levels back, so a
+pattern that moved with the sound would mean putting an audio filter in the way
+of the audio. Pausing holds the pattern where it is.
 
 ## Cover art
 
@@ -207,8 +247,22 @@ playlist you are adding to for as long as you are adding to it.
 type is the new name rather than the old one, so this is the one way to tell
 two playlists sharing a name apart. Run it anywhere else and shanty says so.
 
+**`:playlist reorder` rearranges the playlist on screen.** `K` and `J` move
+the selected track up and down, `enter` saves the whole arrangement, and `esc`
+forgets it. Nothing is sent to the server until you press `enter`.
+
+It is the one change shanty makes that it checks first. A Subsonic server can
+add a track to a playlist and remove one, but it cannot move one, so the only
+way to express an order is to replace the playlist's whole contents. If the
+playlist changed on the server while you were moving things about, that would
+throw the change away, so shanty reads the playlist back, compares it to what
+your screen was drawn from, and refuses rather than guessing. The order on
+screen goes back to the server's.
+
 `:playlist delete Evening` asks first, naming the playlist and how many tracks
-it holds. Anything but `y` answers no.
+it holds. Anything but `y` answers no. **With no name it deletes the playlist
+you are looking at**, which is the only way to tell two playlists sharing a
+name apart.
 
 If two of your playlists share a name, shanty says so rather than guessing
 which you meant. Rename one on your server.
@@ -319,7 +373,8 @@ what the screen shows, then the server, then the program itself.
 | Command | What it does |
 |---|---|
 | `:search <words>` | find artists, albums and tracks on the server |
-| `:playlist <verb name>` | list them, or create, delete, edit, rename or shuffle one |
+| `:playlist <verb name>` | list them, or create, delete, edit, rename, reorder or shuffle one |
+| `:visualizer` | fill the screen with a turning pattern drawn from the clock |
 | `:shuffle` | play everything on the server in a random order |
 | `:resume` | carry on from the queue saved on the server |
 | `:art` | show the cover of the album you are looking at, filling the screen |
@@ -357,7 +412,7 @@ These command what is left, from any shell:
 | `shanty stop` | End it, and the music with it |
 
 Run `shanty` again and the interface comes back on the track that is playing,
-without a gap in the sound. You start on the artist list rather than the screen
+without a gap in the sound. You start on the library rather than the screen
 you left, because a filter and a cursor belong to a screen rather than to the
 music.
 
