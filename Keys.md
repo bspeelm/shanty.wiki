@@ -1,8 +1,8 @@
 # Keys
 
 shanty opens on the library, which lists your playlists, your artists, every
-album on the server, what you have starred, and the queue, with a count beside
-each. `enter` opens one and `esc` comes back up.
+album on the server, what you have starred, the queue and your last search,
+with a count beside each. `enter` opens one and `esc` comes back.
 
 From there the path is three screens deep: a list of artists, the albums by one
 artist, and the tracks on one album. You move down into them and back out
@@ -21,35 +21,56 @@ them is a list.
 | `gg` or `home` | Jump to the first row |
 | `G` or `end` | Jump to the last row |
 | `pgup` or `pgdown` | Move up or down by one screenful |
+| `ctrl+u` or `ctrl+d` | Move up or down by half a screenful |
 | a number before a movement | Repeat it, so `3j` moves down three |
 | `enter`, `l` or `→` | Open the selected artist or album, or play the selected track |
 | `esc`, `h`, `←` or `backspace` | Go back to the previous screen |
 | `/` | Filter the list you are looking at |
-| `?` | Show the list of commands and what each one does |
-| `a` | Add the selected track to the end of the queue |
-| `A` | Play the selected track after the one playing |
+| `?` | Show every key and every command, and what each one does |
+| `a` | Add the selected track, album, artist or playlist to the end of the queue |
+| `A` | Play the selected track, album, artist or playlist after the one playing |
 | `e` | Add to the playlist you are looking at, or leave the one you are adding to |
-| `S` | Shuffle the artist, album or playlist the cursor names |
-| `K` | While reordering a playlist, move the selected track up one place |
-| `J` | While reordering a playlist, move the selected track down one place |
+| `S` | Shuffle the artist, album, playlist or list of tracks under the cursor, or the rest of the queue |
+| `K` | Move the selected track up one place, in the queue or while reordering a playlist |
+| `J` | Move the selected track down one place, in the queue or while reordering a playlist |
 | `*` | Star the selected artist, album or track, or unstar it |
 
-Pressing back on the artist list goes up to the library, and pressing it on the
-library does nothing, because there is nothing above that. No number of presses
-of back will close the player.
+Back returns to the screen you were on before this one, with the row you had
+selected and the filter you had kept. If a filter is kept on the screen showing,
+back drops the filter first. On the library, with nowhere left to go back to,
+it does nothing. No number of presses of back will close the player.
 
-Each screen remembers which row you had selected. If you open an album and then
-go back, the album you opened is still highlighted.
+The title bar shows how you got to an album or a playlist, as in
+`artists › Aoi › Harbour`, and any filter kept, as in `/bilge`.
+
+## Going to a screen
+
+`g` and a second key go to a screen from anywhere. Each screen is shown with
+the row you had selected there, and with the filter you had kept on it.
+
+| Keys | Where they go |
+|---|---|
+| `gl` | The library |
+| `ga` | The artists |
+| `gb` | Every album |
+| `gp` | The playlists |
+| `gq` | The queue, on the track playing |
+| `gs` | What is starred |
+| `g/` | The last search |
+| `gv` | The visualiser |
+
+`?` lists every key, with the keys you have bound, the numbers that can be
+typed before a key, and every command. `enter` on a row shows all of it.
 
 ## Seeing music you have just added
 
 shanty asks the server for a list once and then keeps it, so an album copied
 onto the server after you started shanty is not there.
 
-`:reload` asks again for whatever screen you are on: the artist list, one
-artist's albums, one album's tracks, or the starred list. It says what came
-back, because a reload that returns the same thing looks exactly like one that
-did nothing.
+`:reload` asks again for whatever screen you are on: the library, the artists,
+one artist's albums, every album, one album's tracks, the starred list, the
+playlists, or one playlist. It says what came back, because a reload that
+returns the same thing looks exactly like one that did nothing.
 
 The cursor stays on what you had selected, if it is still there. It reloads
 only the screen you are on rather than the whole library, which on a large one
@@ -58,8 +79,8 @@ when you next open them.
 
 If you have just copied files onto the server, it has not looked at them yet
 and reloading will not find them. `:scan` asks it to look. The last row reports
-how many tracks it has got through, and the library is reloaded by itself when
-the scan finishes, so there is no second command to remember.
+how many tracks it has got through, and the screen you are on is reloaded by
+itself when the scan finishes, so there is no second command to remember.
 
 A scan takes minutes on a large library. The music keeps playing throughout and
 you can carry on browsing; shanty asks the server how it is going every couple
@@ -71,8 +92,9 @@ failure of its own.
 
 ## Looking a command up
 
-`:wiki` lists every command with what it does. `enter` on one explains it and
-shows how it is typed, `esc` goes back to the list, and `esc` again leaves.
+`:wiki`, like `?`, lists every key and then every command with what it does.
+`enter` on a command explains it and shows how it is typed, `esc` goes back to
+the list, and `esc` again leaves.
 
 It is the same reference as this page, kept inside shanty so that looking
 something up does not mean finding a browser.
@@ -117,8 +139,8 @@ opened is not there to be filtered.
 
 `:search slipway` asks the server instead. The results are artists, albums and
 tracks together, grouped under headings, with the count in the title bar.
-`enter` opens an artist or an album, or plays a track. `esc` returns to the
-artist list.
+`enter` opens an artist or an album, or plays a track from the tracks found.
+`esc` goes back to where you were, and `g/` returns to the results.
 
 The headings are not rows: moving passes over them, and filtering the results
 with `/` drops them.
@@ -129,28 +151,14 @@ command rather than a key like `/`.
 ## Filtering a list
 
 Press `/` and type. The list narrows to rows containing what you typed,
-matching anywhere in the name and ignoring case. The arrow keys still move
-while you are typing.
+matching anywhere in the name and ignoring case. The arrow keys, `pgup`,
+`pgdown`, `home` and `end` still move while you are typing.
 
 `enter` keeps the filter and returns you to normal movement. `esc` abandons it
-and restores the whole list. Opening an artist or album clears it, because a
-filter belongs to the list it narrowed.
+and restores the whole list. A filter that is kept stays on its list: open a
+row and come back, and the list is still narrowed. Back drops it.
 
 If nothing matches, the screen says so rather than going blank.
-
-## Going to a screen
-
-`g` begins these; press it and then the second key.
-
-| Key | What it does |
-|---|---|
-| `gl` | The library |
-| `ga` | Artists |
-| `gb` | Every album on the server |
-| `gq` | The queue, opened on the track playing |
-| `gp` | Playlists |
-| `gs` | Starred |
-| `gv` | The visualiser |
 
 ## The library and every album
 
@@ -170,16 +178,15 @@ the library asks for the lists its counts are drawn from.
 
 ## The visualiser
 
-`gv` or `:visualizer` fills the screen with a slowly turning pattern: a
-three-armed spiral in a star field, with a ripple running outward through it.
-`esc` puts it away. The row above the keys still says what is playing and how
-far through it is, so the visualiser is somewhere you can leave the screen
-rather than somewhere you have to come back from.
+`gv` or `:visualizer` fills the screen with a picture that moves with the
+music. It follows how loud the track is and where its beats and kicks fall, and
+changes scene as the track moves from one part to the next. `esc` puts it away,
+and pausing holds it still. The row above the keys still says what is playing.
 
-**It does not read the music.** It is drawn from the clock and the size of your
-window. shanty hands every track to mpv, and mpv reports no levels back, so a
-pattern that moved with the sound would mean putting an audio filter in the way
-of the audio. Pausing holds the pattern where it is.
+While it is open, the player keys and `:` work and the list underneath does
+not. It limits how fast large parts of the picture change brightness, to at
+most about two flashes a second, measured for a dark terminal background in
+full colour.
 
 ## Cover art
 
@@ -234,9 +241,9 @@ knowing which one you mean. `:playlist edit` is for a playlist you are not
 looking at.
 
 **`r` works there too.** A playlist on screen is a list of what is in it, so
-`r` takes the track under the cursor out without entering edit mode first. If
-the playlist changed since the screen was drawn, the removal is refused rather
-than taking whatever is in that position now.
+`r` takes the track under the cursor out without entering edit mode first. It
+asks before it does, and `y` or `Y` answers yes. If the playlist changed since the
+screen was drawn, the removal is refused.
 
 While you are editing, `a` and `r` are about the playlist. Everywhere else `a`
 adds to the queue and `A` plays next, as they always do. The last row names the
@@ -260,7 +267,7 @@ your screen was drawn from, and refuses rather than guessing. The order on
 screen goes back to the server's.
 
 `:playlist delete Evening` asks first, naming the playlist and how many tracks
-it holds. Anything but `y` answers no. **With no name it deletes the playlist
+it holds. Anything but `y` or `Y` answers no. **With no name it deletes the playlist
 you are looking at**, which is the only way to tell two playlists sharing a
 name apart.
 
@@ -304,12 +311,12 @@ a tool such as rsgain, and a scheduled job afterwards keeps new music covered.
 
 ## Shuffling
 
-`:playlist shuffle Evening` plays a playlist in a random order, and `:shuffle`
-does the same with everything on the server. `shanty shuffle` does it to a
-detached session from another shell.
-
-It shuffles once, into a queue you can see with `gq`. It is not a mode that
-keeps reshuffling.
+`S` shuffles, once, the artist, album or playlist under the cursor. On a track it
+is the album or playlist holding it, or every track a search or the starred screen
+lists. On the queue, or the library's Queue row, it is the tracks after the one
+playing, and needs two. The Starred row is everything starred; other library rows
+say where to press it. `:shuffle` shuffles everything on the server, and `shanty shuffle`
+does so in a session already running detached. `:playlist shuffle Evening` shuffles one.
 
 ## Starred
 
@@ -325,12 +332,16 @@ the same way search results are.
 ## The queue
 
 `gq` shows what is playing and what follows it, with the playing track marked.
-`enter` on a row plays it, and `esc` returns to the artist list.
+`enter` on a row plays it, `r` takes it out, and `K` and `J` move it up and
+down. A number before `r` takes out that many of the rows shown, from the
+cursor down. Taking out the track that is playing starts the one after it, and
+stops the music if it was the last. While the queue is narrowed by a filter,
+`K` and `J` move nothing and the last row says why.
 
-`a` and `A` add the track you have selected in an album. `a` puts it at the
-end; `A` plays it after the track playing now, without interrupting it. Adding
-to an empty queue starts it playing, because there is nothing else sensible to
-do with a track you asked to hear next when nothing is on.
+`a` and `A` add what you have selected: a track, or every track of an album, an
+artist or a playlist in its own order. `a` puts it at the end; `A` plays it
+after the track playing now, without interrupting it. Adding to an empty queue
+starts it playing.
 
 The queue is what a session plays after `:headless`, and what the interface
 picks back up when you return to it.
@@ -374,12 +385,12 @@ what the screen shows, then the server, then the program itself.
 |---|---|
 | `:search <words>` | find artists, albums and tracks on the server |
 | `:playlist <verb name>` | list them, or create, delete, edit, rename, reorder or shuffle one |
-| `:visualizer` | fill the screen with a turning pattern drawn from the clock |
+| `:visualizer` | fill the screen with a picture that moves with the music |
 | `:shuffle` | play everything on the server in a random order |
 | `:resume` | carry on from the queue saved on the server |
 | `:art` | show the cover of the album you are looking at, filling the screen |
 | `:auto-vol <on\|off>` | level quiet and loud records against each other |
-| `:wiki` | explain the commands |
+| `:wiki` | list every key and every command |
 | `:messages` | show what shanty has said this session |
 | `:scan` | ask the server to look for new music |
 | `:reload` | ask the server for what is on screen again |
@@ -444,9 +455,9 @@ should do it:
 
 ```toml
 [keys]
-next = ["l"]
-previous = ["h"]
-volume-up = ["+", "=", "]"]
+next = ["n", "."]
+previous = ["p", ","]
+volume-up = ["+", "="]
 ```
 
 An action you name takes those keys instead of the ones it came with. An action
